@@ -1,5 +1,3 @@
-
-
 EXP NO:21 C PROGRAM TO CREATE A FUNCTION TO FIND THE GREATEST NUMBER
 Aim:
 To write a C program to create a function to find the greatest number
@@ -12,10 +10,30 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
-
+~~~
+#include<stdio.h>
+int max(int a,int b,int c,int d)
+{
+    if(a>b && a>c && a>d)
+    return a;
+    else if(b>a && b>c && b>d)
+    return b;
+    else if(c>a && c>b && c>d)
+    return c;
+    else 
+    return d;
+}
+int main()
+{
+    int a,b,c,d;
+    scanf("%d%d%d%d",&a,&b,&c,&d);
+    printf("%d",max(a,b,c,d));
+}
+~~~
 Output:
-//paste your output here
+
+<img width="352" height="322" alt="image" src="https://github.com/user-attachments/assets/62a51eba-240a-434b-bb20-ee26bb37c2fc" />
+
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,10 +54,36 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+~~~
+#include <stdio.h>
+void calculate_the_maximum(int n,int k){
+    int a=0,o=0,x=0;
+    for(int i=1; i<=n; i++){
+        for(int j=i+1; j<=n; j++){
+            if((i&j)>a && (i&j)<k){
+                a=i&j;
+            }
+            if((i|j)>o && (i|j)<k){
+                o=i|j;
+            }
+            if((i^j)>x && (i^j)<k){
+                x=i^j;
+            }
+        }
+    }
+    printf("%d\n%d\n%d\n",a,o,x);
+}
+int main(){
+    int n,m;
+    scanf("%d%d",&n,&m);
+    calculate_the_maximum(n,m);
+}
 
+~~~
 Output:
-//paste your output here
+
+<img width="357" height="372" alt="image" src="https://github.com/user-attachments/assets/1b198ffd-60c4-4fe5-99e8-59cc4806f07d" />
+
 
 Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -59,10 +103,49 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-//type your code here
+~~~
+#include <stdio.h>
 
+int main() {
+    int noshel, noque;
+    scanf("%d%d", &noshel, &noque);
+
+    int shelarr[noshel][1000]; 
+    int book_count[noshel];  
+    for (int i = 0; i < noshel; i++) {
+        book_count[i] = 0;
+    }
+
+    for (int i = 0; i < noque; i++) {
+        int queno;
+        scanf("%d", &queno);
+
+        if (queno == 1) {
+            int shelnu, nopage;
+            scanf("%d%d", &shelnu, &nopage);
+            shelarr[shelnu][book_count[shelnu]] = nopage;
+            book_count[shelnu]++;
+        } 
+        else if (queno == 2) {
+            int pshelno, pbookno;
+            scanf("%d%d", &pshelno, &pbookno);
+            printf("%d\n", shelarr[pshelno][pbookno]);
+        } 
+        else if (queno == 3) {
+            int ppshelno;
+            scanf("%d", &ppshelno);
+            printf("%d\n", book_count[ppshelno]);
+        }
+    }
+
+    return 0;
+}
+
+~~~
 Output:
-//paste your output here
+
+<img width="370" height="272" alt="image" src="https://github.com/user-attachments/assets/20c2b4a1-77e9-4e4b-89a4-5258663d0468" />
+
 
 
 Result:
@@ -86,12 +169,28 @@ Algorithm:
 
 
 Program:
-//type your code here
-
+~~~
+#include<stdio.h>
+int main()
+{
+    int n,sum=0;
+    scanf("%d",&n);
+    int a[n];
+    for(int i=1;i<=n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(int i=1;i<=n;i++)
+    {
+        sum+=a[i];
+    }
+    printf("%d",sum);
+}
+~~~
 Output:
-//paste your output here
 
- 
+<img width="547" height="205" alt="image" src="https://github.com/user-attachments/assets/2d838db4-5219-4a66-be0d-5cd12c9bb245" />
+
 
 
 Result:
@@ -120,11 +219,28 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
-
+~~~
+#include<stdio.h>
+#include<string.h>
+int main()
+{
+     char str[100];
+     fgets(str,sizeof(str),stdin);
+     int len=sizeof(str);
+     int count=1;
+     for(int i=0;i<len-1;i++){
+     if(str[i]==' ')
+     count++;                         
+     }
+printf("Total number of words in the string is :%d",count);
+return 0;
+}
+~~~
 Output:
-//paste your output here
 
+
+
+<img width="842" height="96" alt="image" src="https://github.com/user-attachments/assets/5ea00f52-1a86-4cf9-8dd8-2d0c48d8470e" />
 
 
 Result:
