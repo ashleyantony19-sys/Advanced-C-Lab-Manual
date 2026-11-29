@@ -9,13 +9,45 @@ Algorithm:
 4.	Call the search function and perform other linked list operations as needed.
  
 Program:
+~~~
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
 
-//type your code here
-
+void search(int data)
+{
+ 
+ struct Node *ptr;
+ int item =data;
+ int flag,i=0;
+ ptr=head;
+ if(ptr==NULL)
+ {
+     printf("List is empty\n");
+ }
+ else
+ {
+     while(ptr!=NULL)
+     {
+         if(ptr->data==item)
+         {         
+         printf("item %d found at location %d",item,i+1);
+         flag=0;
+     }i++;
+     ptr=ptr->next;
+     }
+ }
+ if(flag!=0)
+ {
+     printf("Item not found\n");
+ }
+}
+~~~
 Output:
 
-//paste your output here
 
+<img width="837" height="517" alt="image" src="https://github.com/user-attachments/assets/f4aac29b-72ce-4109-91d1-49957094132d" />
 
 
 Result:
@@ -33,12 +65,42 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+~~~
+    float data; 
+    struct Node *next;
+}*head;
 
-//type your code here
-
+void insert(float data)
+{
+    struct Node *n=(struct Node*)malloc(sizeof(struct Node));
+    struct Node *temp;
+    
+    if(head==NULL)
+    {
+        head = n;
+        head->data = data;
+        n->next=NULL;
+        return;
+    }
+    
+    temp=head;
+    
+    while(temp->next!=NULL)
+    {
+        temp=temp->next;
+    }
+    
+    n->data = data;
+    n->next = NULL;
+    temp->next= n;    
+    
+}
+~~~
 Output:
 
-//paste your output here
+
+<img width="502" height="567" alt="image" src="https://github.com/user-attachments/assets/4ef1e624-233f-4ec0-85a8-1cc504b094d7" />
+
 
  
 Result:
@@ -57,12 +119,31 @@ Algorithm:
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 Program:
+~~~
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    char data;
+}*head;
 
-//type your code here
-
+void display()
+{
+    struct Node *ptr;
+    //printf("\n printing values...\n");
+    ptr = head;
+    while(ptr != NULL)
+    {
+        printf("%c ",ptr->data);
+        ptr=ptr->next;
+    }
+}
+~~~
 Output:
 
-//paste your output here
+
+<img width="447" height="532" alt="image" src="https://github.com/user-attachments/assets/8461c34e-afe8-4721-b2c4-c3e799e03a58" />
+
 
 
 Result:
@@ -82,12 +163,57 @@ Algorithm:
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 Program:
+~~~
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    float data;
+}*head;
 
-//type your code here
+void insert(float data)
+{
+   struct Node *ptr,*temp;
+ //  int item;
+   ptr = (struct Node *) malloc(sizeof(struct Node));
+   if(ptr == NULL)
+   {
+       printf("OVERFLOW\n");
+   }
+   else
+   {
+       //printf("\nEnter value");
+       //scanf("%d",&item);
+        ptr->data=data;
+       if(head == NULL)
+       {
+           ptr->next = NULL;
+           ptr->prev = NULL;
+           head = ptr;
+       }
+       else
+       {
+          temp = head;
+          while(temp->next!=NULL)
+          {
+              temp = temp->next;
+          }
+          
+          temp->next = ptr;
+          ptr ->prev=temp;
+          ptr->next = NULL;
+          }
 
+       }
+    }
+
+
+~~~
 Output:
 
-//paste your output here
+
+<img width="770" height="536" alt="image" src="https://github.com/user-attachments/assets/d2613c8a-ceb7-4f36-a1eb-eaee56375b7d" />
+
 
 
 Result:
@@ -124,15 +250,42 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 
 Program:
+~~~
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    char data;
+}*head;
 
-//type your code here
+void delete()
+{
+    struct Node *ptr;
+    if(head == NULL)
+    {
+        printf("UNDERFLOW");
+    }
+    else if(head->next == NULL)
+    {
+        head = NULL;
+        free(head);
+        printf("Node deleted\n");
+    }
+    else
+    {
+        ptr = head;
+        head = head -> next;
+        head -> prev = NULL;
+        free(ptr);
+        printf("Node deleted\n");
+    }
 
+}
+~~~
 Output:
 
-//paste your output here
 
-
-
+<img width="692" height="742" alt="image" src="https://github.com/user-attachments/assets/60aa9fe6-31b9-4924-afc7-d2773cf0210e" />
 
 
 Result:
