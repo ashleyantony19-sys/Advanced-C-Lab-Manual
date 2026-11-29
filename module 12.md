@@ -14,12 +14,27 @@ Algorithm:
 7.	Move to the next node using the next pointer.
  
 Program:
-
-//type your code here
-
+~~~
+struct Node   
+{  
+float data;  
+struct Node *next;  
+}*head;  
+void display()  
+{ 
+    struct Node *current=head;
+    while(current!=NULL)
+    {
+        printf("%.2f\n",current->data);
+        current=current->next;
+    }
+}
+~~~
 Output:
 
-//paste your output here
+
+<img width="502" height="576" alt="image" src="https://github.com/user-attachments/assets/3a97e9f8-61c6-43c6-8ddd-c7684c2d1727" />
+
 
 
 Result:
@@ -39,12 +54,28 @@ Algorithm:
 4.	Set head to point to the next node in the stack.
  
 Program:
-
-//type your code here
-
+~~~
+struct Node   
+{  
+float data;  
+struct Node *next;  
+}*head;  
+void pop()  
+{ 
+    if(head!=0)
+    {
+        head=head->next;
+    }
+    else
+    {
+        printf("stack is empty");
+    }
+}
+~~~
 Output:
 
-//paste your output here
+
+<img width="840" height="471" alt="image" src="https://github.com/user-attachments/assets/16663459-a9e3-4727-b6d5-394b28444359" />
 
 
 
@@ -63,12 +94,36 @@ Algorithm:
 5.	End the display function.
  
 Program:
-
-//type your code here
-
+~~~
+struct Node
+{
+   int data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
+void display()
+{
+ struct Node *current=front;
+ if(current==NULL)
+ {
+     printf("queue is empty");
+ }
+ else
+ {
+ printf("queue elements:\n");
+ while(current!=NULL)
+{
+    
+   printf("%c\n",current->data);
+   current=current->next;
+}
+}
+}
+~~~
 Output:
 
-//paste your output here
+
+<img width="661" height="630" alt="image" src="https://github.com/user-attachments/assets/8de69bf4-4df4-4980-9536-c0d679c884e0" />
+
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -89,12 +144,34 @@ Algorithm:
 6.	End of Enqueue Operation
  
 Program:
+~~~
+struct Node
+{
+   int data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
+void enqueue(int data)
+{
+    struct Node *current = (struct Node*)malloc(sizeof(struct Node));
+    current->data = data;
+    current->next = NULL;
 
-//type your code here
-
+    if (front == NULL)
+    {
+        front = rear = current;
+    }
+    else
+    {
+        rear->next = current;
+        rear = current;
+    }
+}
+~~~
 Output:
 
-//paste your output here
+
+<img width="657" height="637" alt="image" src="https://github.com/user-attachments/assets/9c9ff9df-75f6-451d-b6c8-d9e4a0b5312e" />
+
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -116,13 +193,28 @@ o	If the queue is empty (i.e., the front pointer is NULL), return an error or a 
 o	If the queue is not empty, return the data stored in the front node of the linked list (i.e., the element at the head of the queue).
 
 Program:
-
-//type your code here
-
+~~~
+struct Node
+{
+   float data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
+void peek()
+{
+    if(front==NULL)
+    {
+        printf("queue is empty");
+    }
+    else
+    {
+        printf("%.2f",front->data);
+    }
+}
+~~~
 Output:
 
-//paste your output here
 
+<img width="520" height="667" alt="image" src="https://github.com/user-attachments/assets/d783538d-b440-4172-bcdc-ee8019175b2c" />
 
 
 Result:
